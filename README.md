@@ -1,62 +1,51 @@
 # SquirrelPad
 
 <p align="center">
-  <img src="Resources/Assets.xcassets/AppIcon.appiconset/AppIcon.png" width="160" alt="SquirrelPad pixel acorn icon"><br>
-  <strong>Conker's Bad Fur Day, native on iPhone and iPad.</strong><br>
-  Static recompilation, Metal rendering, customizable touch controls, and controller support.
+  <img src="Resources/Assets.xcassets/AppIcon.appiconset/AppIcon.png" width="128" height="128" alt="SquirrelPad pixel acorn icon">
 </p>
 
 <p align="center">
-  <img alt="iOS and iPadOS 17 or later" src="https://img.shields.io/badge/iOS%20%2F%20iPadOS-17%2B-0A84FF?logo=apple">
-  <img alt="Apple Silicon" src="https://img.shields.io/badge/Apple%20Silicon-arm64-0A84FF?logo=apple">
-  <img alt="Metal renderer" src="https://img.shields.io/badge/renderer-Metal-5E5CE6">
-  <img alt="Static recompilation" src="https://img.shields.io/badge/MIPS-static%20recompilation-FF9F0A">
-  <a href="https://github.com/chrissotraidis/padmint"><img alt="Build with PadMint" src="https://img.shields.io/badge/build%20with-PadMint-30D158"></a>
-  <img alt="Experimental" src="https://img.shields.io/badge/status-experimental-FF9F0A">
+  <img alt="iOS and iPadOS 17+" src="https://img.shields.io/badge/iOS%20%2F%20iPadOS-17%2B-0A84FF?logo=apple">
+  <img alt="RT64 on Metal" src="https://img.shields.io/badge/renderer-RT64%20on%20Metal-5E5CE6">
+  <img alt="Statically recompiled game code" src="https://img.shields.io/badge/game%20code-static%20recompilation-FF9F0A">
+  <img alt="Experimental" src="https://img.shields.io/badge/status-experimental-FFD60A">
   <img alt="Game data not included" src="https://img.shields.io/badge/game%20data-not%20included-FF453A">
+  <a href="https://github.com/chrissotraidis/padmint"><img alt="Build SquirrelPad with PadMint" src="https://img.shields.io/badge/PadMint-build%20your%20own-3EB489"></a>
 </p>
+
+**Conker's Bad Fur Day on iPhone and iPad, running statically recompiled game code as native ARM64 with Metal rendering.**
+SquirrelPad brings editable touch layouts, controller bindings, local EEPROM
+saves, Files-based ROM import and selectable 1×–3× rendering to Conker's Bad
+Fur Day. Supply your own US ROM.
 
 SquirrelPad brings [CBFD-Recompiled](https://github.com/sciaschi/CBFD-Recompiled)
-to iPhone and iPad with an RT64 Metal renderer, Files-based ROM import,
-editable touch layouts, controller bindings, local EEPROM saves, and selectable
-1×–3× rendering. Optional camera, audio, HUD, and accessibility improvements
-are built in. Experimental Picture lab presets add adjustable color, glow,
-clarity and CRT scanlines.
+by sciaschi to iPhone and iPad, built on
+[N64Recomp](https://github.com/N64Recomp/N64Recomp),
+[N64ModernRuntime](https://github.com/N64Recomp/N64ModernRuntime) and the
+[RT64](https://github.com/rt64/rt64) renderer. Optional camera, audio, HUD and
+accessibility improvements build on
+[dahmedvall95’s ConkerBFDReloaded](https://github.com/DahSidiAbdallah/ConkerBFDReloaded),
+and experimental Picture lab presets add adjustable color, glow, clarity and CRT
+scanlines. SquirrelPad adds the Apple mobile integration. ROMs and extracted
+game assets are not included. See
+[screenshots, controls and enhancements](docs/PLAYER_GUIDE.md).
 
-<p align="center">
-  <img src="docs/screenshots/ipad-gameplay.jpg" width="900" alt="Conker in the first playable area of SquirrelPad, with iPad touch controls"><br>
-  <sub>Actual iPadOS 27 Simulator capture. Your own game data is required.</sub>
-</p>
+> [!WARNING]
+> **Experimental alpha:** Simulator builds reach gameplay, and a signed build
+> runs on an M2 iPad Pro. Sustained hardware play, full-story compatibility,
+> audio quality, and progressed-save reloads still need verification. iOS 17 is
+> the build minimum, not a tested-device guarantee.
 
-<details>
-<summary><strong>See the launcher and settings</strong></summary>
+> [!NOTE]
+> SquirrelPad uses AI assistance for development and artwork. The acorn icon is
+> original generated artwork.
 
-![SquirrelPad's woodland launcher with Play Conker, Settings, and Help](docs/screenshots/ipad-launcher.jpg)
+<a id="get-started"></a>
+## Get SquirrelPad
 
-Launcher captured on an M2 iPad Pro running iPadOS 27.0.1.
-
-![SquirrelPad's acorn-themed settings and rendering enhancements](docs/screenshots/ipad-enhancements.jpg)
-
-![SquirrelPad About page with project links and credits](docs/screenshots/ipad-about.jpg)
-
-</details>
-
-**Experimental alpha:** Simulator builds reach gameplay, and a signed build runs on
-an M2 iPad Pro. Sustained hardware play, full-story compatibility, audio
-quality, and progressed-save reloads still need verification. iOS 17 is the build
-minimum, not a tested-device guarantee. See [release readiness](docs/RELEASE_READINESS.md).
-
-## Get started
-
-**No Mac? Build it on a Windows PC (experimental).** PadMint 0.5.27 or newer
-builds SquirrelPad for iPhone or iPad on Windows 11 (x64 or ARM64) from your own
-Conker's Bad Fur Day (US) ROM. Install Visual Studio 2022 Build Tools with **Desktop development with
-C++**, then choose SquirrelPad in PadMint. PadMint downloads the game-free SquirrelPad app
-from this release and adds the game code it builds from your file on your PC;
-nothing of yours is uploaded. The Mac build is unchanged. This Windows route is
-new: builds pass on Windows 11 ARM64, but a Windows-built copy has not yet been
-played on a device. GitHub's Mac can't build SquirrelPad, because that would mean
-uploading your game file. Details: [Windows module](docs/WINDOWS_MODULE.md).
+Releases publish no playable app, because every copy contains translated game
+code. [PadMint](https://github.com/chrissotraidis/padmint) builds your own from
+your own ROM.
 
 You need an **Apple Silicon Mac, full Xcode with the iOS platform and Metal
 Toolchain**, about **6 GB free for the build**, and your own supported US ROM.
@@ -66,98 +55,58 @@ Install the build tools once:
 brew install cmake ninja python pkgconf sdl2 freetype ripgrep
 ```
 
-Use **PadMint 0.4.11 or newer** for the SquirrelPad catalog entry, or
-[build from this checkout](#build-from-this-checkout).
-
-1. Open [PadMint](https://github.com/chrissotraidis/padmint/releases/latest) and
-   choose **SquirrelPad → iPhone / iPad**.
+1. Open [PadMint](https://github.com/chrissotraidis/padmint/releases/latest)
+   (0.4.11 or newer) and choose **SquirrelPad → iPhone / iPad**.
 2. Select your own **64 MiB US big-endian ROM**. PadMint compiles a personal,
-   unsigned IPA from it. No ROM or prebuilt game app is supplied here.
+   unsigned IPA from it.
 3. Sign and install that IPA using your usual sideloading tool, such as
    AltStore Classic, SideStore, or Sideloadly.
 4. Copy the same ROM to Files on your device. Open SquirrelPad, tap
    **Choose ROM**, and select it. Later launches offer **Play Conker**.
 
-SquirrelPad 0.1.3 improves file-provider compatibility and shows **Importing**
-while it reads and checks your ROM without blocking the screen. If an older
-copy cannot select the ROM, rebuild with PadMint and install over it with the
-same signing setup. The [import investigation](docs/ROM_IMPORT.md) records the
-remaining device/provider checks; a rejected file preserves your current ROM
-and saves.
+SquirrelPad shows **Importing** while it reads and checks your ROM. A rejected
+file keeps your current ROM and saves. If an older copy can't select the ROM,
+rebuild with PadMint and install over it with the same signing setup. See the
+[import investigation](docs/ROM_IMPORT.md).
 
-The supported ROM has SHA-1 `4cbadd3c4e0729dec46af64ad018050eada4f47a`
-and starts with `80371240`. Its bytes must be big-endian even if its filename
-ends in `.v64` or `.n64`.
+**Updating:** rebuild and install over the existing app with the same bundle ID
+and signing account. Don't delete the app to update it, because that removes
+imported data, settings and saves.
 
-### Build from this checkout
+**No Mac? Build it on a Windows PC (experimental).** PadMint 0.5.27 or newer
+builds SquirrelPad for iPhone or iPad on Windows 11 (x64 or ARM64) from your own
+Conker's Bad Fur Day (US) ROM. Install Visual Studio 2022 Build Tools with
+**Desktop development with C++**, then choose SquirrelPad in PadMint. PadMint
+downloads the game-free SquirrelPad app from the release and adds the game code
+it builds from your file on your PC. Nothing of yours is uploaded. Builds pass
+on Windows 11 ARM64, but a Windows-built copy hasn't been played on a device
+yet. GitHub's Mac can't build SquirrelPad, because that would mean uploading
+your game file. See the [Windows module](docs/WINDOWS_MODULE.md).
 
-```sh
-python3 scripts/build-personal.py --rom "/path/to/conker-us.z64" \
-  --output "$PWD/work/SquirrelPad.ipa"
-```
+## Current status
 
-For Simulator, use `--sdk iphonesimulator` without `--output`. Detailed manual
-steps, installation, and the local Mac comparison app are in
-[Building SquirrelPad](docs/BUILDING.md). The current public release supports only
-Apple Silicon Macs. This branch's [PadMint recipe](padmint.json) prepares the
-experimental Windows module route described above; Linux and Intel Mac builds
-are not supported.
+SquirrelPad 0.2.2 is the current release. It makes the game come up the right
+way up and fill the screen when an iPad shows SquirrelPad on a TV or monitor. In
+November 2026 a build from that commit was installed over the previous build on
+an iPad Pro connected to a 1280×720 TV, with saves kept, and played with a
+controller.
 
-## Controls
+Both iPhone and iPad Simulators reach the first playable area, and a signed
+build runs on an M2 iPad Pro. Still open: sustained hardware play, full-story
+compatibility, audio quality, progressed-save reloads, and rumble and HDMI
+picture and audio across controller, adapter and device models. There is no App
+Store or TestFlight build.
 
-Use the on-screen stick and buttons, or connect a compatible controller.
-Open **••• → Controls** to change bindings, opacity, size, and button visibility.
-**Edit Layout** lets you move and resize individual controls; phone and tablet
-layouts are saved separately. The **•••** menu pauses the game and remains
-available when touch controls are hidden. **General → Return to Launcher**
-opens the launcher with the session paused; **Resume Game** brings you back.
+See [release readiness](docs/RELEASE_READINESS.md), the
+[acceptance matrix](docs/ACCEPTANCE.md), the [evidence ledger](docs/STATUS.md)
+and [controller and display checks](docs/CONTROLLERS_DISPLAYS.md).
 
-Pair Xbox, PlayStation, or another compatible controller in **iOS Settings →
-Bluetooth**, then check **SquirrelPad → Settings → Controls** for its name.
-Supported USB controllers are detected automatically too. The first connected
-controller controls player one. Touch controls hide automatically and return on
-disconnect; **Auto-hide Touch Controls with Controller** lets you change this.
-In SquirrelPad 0.2.1, **Show Touch Controls** brings them back right away with
-auto-hide off. Move a stick or press
-a button in Controls to check input before resuming. **Controller Rumble → Test Rumble** checks output
-when iOS exposes haptics for that controller and connection.
-
-## Enhancements
-
-Open **••• → Enhancements** for 1×, 2×, or 3× rendering, Pixel/Smooth/Crisp
-screen filters, and N64 texture filtering. Start with **2× · Balanced**.
-Add right-stick free camera, an aiming crosshair, intro skipping, save/cash
-feedback, and movement assists. **Audio** has separate music, effects, and speech
-volumes. Cheats, hold-to-skip, and Files-based RT64 `.rtz` imports are optional.
-Changes apply on resume; intro skipping applies on the next cold launch.
-The optional HD Icons pack covers 2D menus, HUD, and text only. SquirrelPad
-[tracks community texture projects](docs/UPSTREAM.md#texture-projects) rather
-than creating its own replacements. Incomplete full-game packs are excluded.
-Mods default to off. Cash and lives can persist in saves.
-See [supported packs, setup, and credits](docs/ENHANCEMENTS.md).
-
-## FAQ
-
-<details>
-<summary><strong>Can I play on a TV over HDMI?</strong></summary>
-
-Use a video-capable adapter for your iPhone or iPad and select its input on the
-TV. SquirrelPad uses the system's screen mirroring, including the native menus
-and touch controls. On iPads using an extended desktop, select display mirroring
-for this setup. Touch controls hide automatically with a controller connected;
-you can change this in **Controls**. A separate TV-only game view is not implemented.
-
-Controller rumble and HDMI picture/audio still need physical accessory testing;
-they are not certified across controller, adapter, or device models. See
-[controller and display checks](docs/CONTROLLERS_DISPLAYS.md) and Apple's
-[display setup guide](https://support.apple.com/guide/ipad/ipadf1276cde/ipados).
-
-</details>
+## Frequently asked questions
 
 <details>
 <summary><strong>Is this an emulator?</strong></summary>
 
-The supported game's MIPS code is translated ahead of time and compiled for
+No. The supported game's MIPS code is translated ahead of time and compiled for
 Apple ARM64. SquirrelPad uses the CBFD-Recompiled runtime and RT64 renderer.
 It does not run arbitrary N64 games.
 
@@ -173,14 +122,49 @@ which contain translated game code. See the [source boundary](docs/SOURCE_BOUNDA
 </details>
 
 <details>
-<summary><strong>Can I build without a Mac?</strong></summary>
+<summary><strong>Which ROM do I need?</strong></summary>
 
-The current public release requires an Apple Silicon Mac with full Xcode.
-This branch's [experimental Windows route](docs/WINDOWS_MODULE.md#personal-shell-on-github)
-builds only the empty shell on GitHub and keeps the ROM and game-module build on
-your Windows computer. Hosted shell and generator checks passed at `102ec408`;
-private workflow downloads and device acceptance remain open. There is no
-announced App Store or TestFlight release.
+Conker's Bad Fur Day (US), 64 MiB, with SHA-1
+`4cbadd3c4e0729dec46af64ad018050eada4f47a`, starting with `80371240`. Its bytes
+must be big-endian even if its filename ends in `.v64` or `.n64`.
+
+</details>
+
+<details>
+<summary><strong>How do controls and controllers work?</strong></summary>
+
+Use the on-screen stick and buttons, or pair an Xbox, PlayStation or other
+compatible controller in **iOS Settings → Bluetooth**. Supported USB controllers
+are detected automatically. The first connected controller controls player one,
+and touch controls hide automatically. **Show Touch Controls** brings them back
+with auto-hide off. **••• → Controls** changes bindings, opacity, size and
+layout, with separate phone and tablet layouts. See the
+[player guide](docs/PLAYER_GUIDE.md#controls).
+
+</details>
+
+<details>
+<summary><strong>Which rendering and enhancement settings should I use?</strong></summary>
+
+Open **••• → Enhancements** and start with **2× · Balanced**. Free camera,
+crosshair, intro skipping, audio volumes, cheats and RT64 `.rtz` texture packs
+are optional, and mods default to off. See the
+[player guide](docs/PLAYER_GUIDE.md#enhancements) and
+[supported packs, setup and credits](docs/ENHANCEMENTS.md).
+
+</details>
+
+<details>
+<summary><strong>Can I play on a TV over HDMI?</strong></summary>
+
+Use a video-capable adapter for your iPhone or iPad and select its input on the
+TV. SquirrelPad uses the system's screen mirroring, including the native menus
+and touch controls. On iPads using an extended desktop, select display mirroring
+for this setup. A separate TV-only game view is not implemented.
+
+Controller rumble and HDMI picture and audio still need physical accessory
+testing. See [controller and display checks](docs/CONTROLLERS_DISPLAYS.md) and
+Apple's [display setup guide](https://support.apple.com/guide/ipad/ipadf1276cde/ipados).
 
 </details>
 
@@ -188,36 +172,46 @@ announced App Store or TestFlight release.
 <summary><strong>How do I update without losing progress?</strong></summary>
 
 Rebuild and install over the existing app using the same bundle ID and signing
-account. Back up the app container first. Do not delete the app to update it:
-that removes imported data, settings, and saves. EEPROM files live in
-`Library/Application Support/Conker/saves/` inside the app container.
+account. Back up the app container first. Do not delete the app to update it.
+EEPROM files live in `Library/Application Support/Conker/saves/` inside the app
+container.
 
 </details>
 
-<details>
-<summary><strong>How complete is it, and where do I report problems?</strong></summary>
+## Report a problem
 
-It is a development build. Simulator gameplay does not establish physical-device
-performance or full-game compatibility. Check the [acceptance matrix](docs/ACCEPTANCE.md)
-and [report an issue](https://github.com/chrissotraidis/squirrelpad/issues)
-with your device, OS, build, and reproduction steps. Do not attach ROMs or private saves.
+In SquirrelPad, **Settings → About → Report a Problem** opens a new GitHub
+issue. You can also [report an issue](https://github.com/chrissotraidis/squirrelpad/issues)
+directly. Include your device, OS, SquirrelPad build and reproduction steps.
+Simulator gameplay doesn't establish physical-device performance or full-game
+compatibility, so say which you used.
 
-</details>
+Never attach ROMs, extracted game data, private saves or signing material.
 
-## Credits
+## Build and contribute
+
+Development uses an Apple Silicon Mac with full Xcode, the iOS platform and
+Metal Toolchain, and the Homebrew tools above. One command builds a personal
+IPA from your ROM:
+
+```sh
+python3 scripts/build-personal.py --rom "/path/to/conker-us.z64" \
+  --output "$PWD/work/SquirrelPad.ipa"
+```
+
+For Simulator, use `--sdk iphonesimulator` without `--output`. Linux and Intel
+Mac builds are not supported.
+
+[Building SquirrelPad](docs/BUILDING.md) · [Source boundary](docs/SOURCE_BOUNDARY.md) ·
+[Upstream tracking](docs/UPSTREAM.md) · [Goal loop](docs/GOAL_LOOP.md)
+
+## License
+
+SquirrelPad's own code is released under the [GNU GPL v3](LICENSE). Upstream projects keep their own licenses, and the license grants no rights to game content.
 
 Thanks to [sciaschi and CBFD-Recompiled](https://github.com/sciaschi/CBFD-Recompiled),
 [N64Recomp](https://github.com/N64Recomp/N64Recomp),
 [N64ModernRuntime](https://github.com/N64Recomp/N64ModernRuntime), and
 [RT64](https://github.com/rt64/rt64), plus their contributors and dependencies.
-Camera, HUD, audio, and accessibility ports build on
-[dahmedvall95’s ConkerBFDReloaded](https://github.com/DahSidiAbdallah/ConkerBFDReloaded).
-SquirrelPad adds the Apple mobile integration. See the
-[source and notices inventory](docs/SOURCE_BOUNDARY.md) for component licensing.
-
-SquirrelPad uses AI assistance for development and artwork. The acorn icon is
-original generated artwork. ROMs and extracted game assets are not included.
-
-## License
-
-SquirrelPad's own code is released under the [GNU GPL v3](LICENSE). Upstream projects keep their own licenses, and the license grants no rights to game content.
+See the [source and notices inventory](docs/SOURCE_BOUNDARY.md) for component
+licensing.

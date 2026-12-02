@@ -4,6 +4,19 @@ For the one-command personal builder and PadMint setup, start with the
 [README](../README.md#get-started). The manual steps and historical handoff
 below remain useful for development and diagnostics.
 
+## Personal build from this checkout
+
+```sh
+python3 scripts/build-personal.py --rom "/path/to/conker-us.z64" \
+  --output "$PWD/work/SquirrelPad.ipa"
+```
+
+For Simulator, use `--sdk iphonesimulator` without `--output`. Detailed manual
+steps, installation, and the local Mac comparison app are below. The Mac build supports only
+Apple Silicon Macs. The [PadMint recipe](../padmint.json) also prepares the
+experimental Windows module route described in the [Windows module](WINDOWS_MODULE.md).
+Linux and Intel Mac builds are not supported.
+
 ## Local PadMint recipe
 
 For this branch's module recipe, first obtain a matching game-free shell using
@@ -20,7 +33,7 @@ PYTHONPATH=/path/to/padmint python3 -m padmint build squirrelpad \
 
 PadMint requires a clean committed source checkout, records each attempt under
 ignored `build/padmint/`, and validates the resulting unsigned IPA. For local
-builds without PadMint, use `scripts/build-personal.py` as shown in the README.
+builds without PadMint, use `scripts/build-personal.py` as shown above.
 The ROM is required both to generate native code and to import in the app.
 The recipe and catalog must remain experimental until device acceptance.
 
