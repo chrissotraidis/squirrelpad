@@ -215,3 +215,11 @@ Thanks to [sciaschi and CBFD-Recompiled](https://github.com/sciaschi/CBFD-Recomp
 [RT64](https://github.com/rt64/rt64), plus their contributors and dependencies.
 See the [source and notices inventory](docs/SOURCE_BOUNDARY.md) for component
 licensing.
+
+## Legal
+
+SquirrelPad is an unofficial, fan-made project. It is not affiliated with,
+endorsed by, or sponsored by Nintendo, Rare or Microsoft. Conker's Bad Fur Day
+and related names are trademarks of their respective owners. This repository
+contains no game data, ROMs or extracted assets. To play, you need your own
+legally obtained copy of the game.
