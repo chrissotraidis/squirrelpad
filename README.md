@@ -217,3 +217,7 @@ SquirrelPad adds the Apple mobile integration. See the
 
 SquirrelPad uses AI assistance for development and artwork. The acorn icon is
 original generated artwork. ROMs and extracted game assets are not included.
+
+## License
+
+SquirrelPad's own code is released under the [GNU GPL v3](LICENSE). Upstream projects keep their own licenses, and the license grants no rights to game content.
