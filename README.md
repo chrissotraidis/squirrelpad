@@ -11,6 +11,7 @@
   <img alt="Experimental" src="https://img.shields.io/badge/status-experimental-FFD60A">
   <img alt="Game data not included" src="https://img.shields.io/badge/game%20data-not%20included-FF453A">
   <a href="https://github.com/chrissotraidis/padmint"><img alt="Build SquirrelPad with PadMint" src="https://img.shields.io/badge/PadMint-build%20your%20own-3EB489"></a>
+  <a href="https://discord.gg/xwHfUD2bxW"><img alt="Join the SquirrelPad Discord" src="https://img.shields.io/badge/Discord-Join%20the%20community-5865F2?logo=discord&amp;logoColor=white"></a>
 </p>
 
 **Conker's Bad Fur Day on iPhone and iPad, running statically recompiled game code as native ARM64 with Metal rendering.**
@@ -204,6 +205,16 @@ Mac builds are not supported.
 
 [Building SquirrelPad](docs/BUILDING.md) · [Source boundary](docs/SOURCE_BOUNDARY.md) ·
 [Upstream tracking](docs/UPSTREAM.md) · [Goal loop](docs/GOAL_LOOP.md)
+
+## Community and support
+
+[Join the Discord](https://discord.gg/xwHfUD2bxW) for help and news. It is one
+community for SquirrelPad and its sibling projects, such as KartPad, BlueWake and
+MeleePad. Ask about setup, building with PadMint and installing, share how it
+runs on your device, and hear about new releases first.
+
+Found a bug? [Open an issue](https://github.com/chrissotraidis/squirrelpad/issues)
+with your device, its OS version and the steps that led to it.
 
 ## License
 
