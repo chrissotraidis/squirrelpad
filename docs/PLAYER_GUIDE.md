@@ -54,3 +54,16 @@ The optional HD Icons pack covers 2D menus, HUD, and text only. SquirrelPad
 than creating its own replacements. Incomplete full-game packs are excluded.
 Mods default to off. Cash and lives can persist in saves.
 See [supported packs, setup, and credits](ENHANCEMENTS.md).
+
+## Moving saves between devices
+
+Open **Settings -> General -> Your progress** to export or import your 2 KB
+EEPROM save file:
+
+- **Export Save** saves `conker-save.bin` to Files so you can copy it via
+  iCloud Drive or AirDrop. Save in-game first so your latest progress is on
+  disk.
+- **Import Save** replaces the local save from Files, backing up your existing
+  save first. Open Settings from the launcher before tapping **Play Conker**
+  (close and reopen SquirrelPad if a game session is already paused in memory).
+See [save export and import](SAVE_TRANSFER.md).
