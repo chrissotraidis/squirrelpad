@@ -29,15 +29,73 @@ private enum SettingsSection {
 @MainActor
 private final class GameSession: ObservableObject {
     @Published var message = ""
+    @Published var saveMessage = ""
     @Published var running = false
     @Published private(set) var importingROM = false
+    @Published private(set) var transferringSave = false
     @Published private(set) var storedROM: URL?
+    @Published private(set) var hasSave = false
+
+    nonisolated private static func conkerDataDirectory(create: Bool) throws -> URL {
+        let support = try FileManager.default.url(for: .applicationSupportDirectory,
+                                                  in: .userDomainMask, appropriateFor: nil, create: create)
+        return support.appendingPathComponent("Conker", isDirectory: true)
+    }
 
     init() {
-        if let support = try? FileManager.default.url(for: .applicationSupportDirectory,
-                                                       in: .userDomainMask, appropriateFor: nil, create: false) {
-            let candidate = support.appendingPathComponent("Conker/baserom.us.z64")
+        if let dir = try? Self.conkerDataDirectory(create: false) {
+            let candidate = dir.appendingPathComponent("baserom.us.z64")
             if FileManager.default.fileExists(atPath: candidate.path) { storedROM = candidate }
+            hasSave = SaveTransfer.hasSave(in: dir)
+        }
+    }
+
+    func refreshSaveStatus() {
+        if let dir = try? Self.conkerDataDirectory(create: false) {
+            hasSave = SaveTransfer.hasSave(in: dir)
+        } else {
+            hasSave = false
+        }
+    }
+
+    func prepareSaveExport() -> Data? {
+        guard !transferringSave else { return nil }
+        do {
+            let dir = try Self.conkerDataDirectory(create: false)
+            let data = try SaveTransfer.exportSaveData(from: dir)
+            saveMessage = ""
+            return data
+        } catch {
+            saveMessage = "Save export failed: \(error.localizedDescription)"
+            refreshSaveStatus()
+            return nil
+        }
+    }
+
+    func importSave(_ url: URL) {
+        guard !transferringSave else { return }
+        guard !running else {
+            saveMessage = SaveTransfer.TransferError.gameRunning.localizedDescription
+            return
+        }
+        transferringSave = true
+        saveMessage = "Importing save… Files may need to download it first."
+        Task {
+            defer {
+                transferringSave = false
+                refreshSaveStatus()
+            }
+            do {
+                let result = try await Task.detached(priority: .userInitiated) {
+                    let dir = try Self.conkerDataDirectory(create: true)
+                    return try SaveTransfer.importSave(from: url, into: dir, gameRunning: false)
+                }.value
+                saveMessage = result.backup != nil
+                    ? "Save imported. Your previous save was backed up. Tap Play Conker to load it."
+                    : "Save imported. Tap Play Conker to load it."
+            } catch {
+                saveMessage = "Save import failed: \(error.localizedDescription)"
+            }
         }
     }
 
@@ -90,6 +148,26 @@ private final class GameSession: ObservableObject {
     }
 }
 
+private struct SaveExportDocument: FileDocument {
+    static var readableContentTypes: [UTType] { [.data] }
+    let data: Data
+
+    init(data: Data) {
+        self.data = data
+    }
+
+    init(configuration: ReadConfiguration) throws {
+        guard let contents = configuration.file.regularFileContents else {
+            throw CocoaError(.fileReadCorruptFile)
+        }
+        self.data = contents
+    }
+
+    func fileWrapper(configuration: WriteConfiguration) throws -> FileWrapper {
+        FileWrapper(regularFileWithContents: data)
+    }
+}
+
 @main
 struct SquirrelPadApp: App {
     @StateObject private var session = GameSession()
@@ -123,6 +201,10 @@ struct SquirrelPadApp: App {
     @AppStorage("SquirrelPad.HiddenControlsTablet") private var tabletHiddenControls = ""
     @AppStorage("SquirrelPad.HiddenControlsPhone") private var phoneHiddenControls = ""
     @State private var importing = false
+    @State private var exportingSave = false
+    @State private var exportSaveDocument: SaveExportDocument?
+    @State private var importingSave = false
+    @State private var confirmImportSave = false
     @State private var menuOpen = false
     @State private var showingLauncher = true
     @State private var confirmResetTouch = false
@@ -297,7 +379,10 @@ struct SquirrelPadApp: App {
                 }
             }
             .onChange(of: menuOpen) { open in
-                if open { clearTouchInput() }
+                if open {
+                    clearTouchInput()
+                    session.refreshSaveStatus()
+                }
                 updateCoreActivity()
             }
             .onChange(of: showingLauncher) { _ in
@@ -334,6 +419,7 @@ struct SquirrelPadApp: App {
                     clearTouchInput()
                     editingLayout = false
                 }
+                session.refreshSaveStatus()
                 updateCoreActivity()
             }
             .onReceive(NotificationCenter.default.publisher(for: AVAudioSession.interruptionNotification)) { note in
@@ -628,11 +714,77 @@ struct SquirrelPadApp: App {
                 }
             }
             SettingsCard(title: "Your progress", symbol: "externaldrive") {
+                Label(session.hasSave ? "Save file ready (2 KB EEPROM)" : "No save file on this device yet",
+                      systemImage: session.hasSave ? "checkmark.circle" : "doc")
+                    .foregroundStyle(SquirrelPadTheme.secondary)
                 Text("Use the game’s normal save system. Pausing keeps your current session in memory; it does not create a save state.")
+                Text("Export your save to Files or AirDrop to move progress between an iPhone and an iPad. Importing backs up your existing save first.")
+                    .foregroundStyle(SquirrelPadTheme.secondary)
+                HStack(spacing: 12) {
+                    Button(session.transferringSave ? "Working…" : "Export Save") {
+                        if let data = session.prepareSaveExport() {
+                            exportSaveDocument = SaveExportDocument(data: data)
+                            exportingSave = true
+                        }
+                    }
+                    .buttonStyle(SquirrelPadButtonStyle())
+                    .disabled(!session.hasSave || session.transferringSave)
+                    .accessibilityIdentifier("squirrelpad-export-save")
+                    .fileExporter(isPresented: $exportingSave,
+                                  document: exportSaveDocument,
+                                  contentType: .data,
+                                  defaultFilename: SaveTransfer.defaultExportFilename) { result in
+                        exportSaveDocument = nil
+                        switch result {
+                        case .success:
+                            session.saveMessage = "Save exported. Move it to your other device with Files, iCloud Drive, or AirDrop."
+                        case .failure(let error):
+                            if (error as? CocoaError)?.code != .userCancelled {
+                                session.saveMessage = "Save export failed: \(error.localizedDescription)"
+                            }
+                        }
+                    }
+
+                    Button("Import Save") {
+                        if session.hasSave {
+                            confirmImportSave = true
+                        } else {
+                            importingSave = true
+                        }
+                    }
+                    .buttonStyle(SquirrelPadButtonStyle())
+                    .disabled(session.running || session.transferringSave)
+                    .accessibilityIdentifier("squirrelpad-import-save")
+                    .fileImporter(isPresented: $importingSave, allowedContentTypes: [.item]) { selection in
+                        switch selection {
+                        case .success(let url):
+                            session.importSave(url)
+                        case .failure(let error):
+                            if (error as? CocoaError)?.code != .userCancelled {
+                                session.saveMessage = "Could not choose save: \(error.localizedDescription)"
+                            }
+                        }
+                    }
+                }
+                if session.running {
+                    Text("To import a save, close and reopen SquirrelPad, then open Settings from the launcher before tapping Play Conker.")
+                        .font(.caption).foregroundStyle(SquirrelPadTheme.secondary)
+                }
+                if !session.saveMessage.isEmpty {
+                    Text(session.saveMessage)
+                        .font(.subheadline)
+                        .foregroundStyle(SquirrelPadTheme.accent)
+                        .accessibilityIdentifier("squirrelpad-save-message")
+                }
                 Text("Install updates over SquirrelPad to keep your imported ROM, saves, and settings.")
                     .foregroundStyle(SquirrelPadTheme.secondary)
             }
             .font(.subheadline)
+            .confirmationDialog("Replace your current save?", isPresented: $confirmImportSave, titleVisibility: .visible) {
+                Button("Choose Save File", role: .destructive) { importingSave = true }
+            } message: {
+                Text("SquirrelPad backs up your existing save before replacing it.")
+            }
         }
     }
 

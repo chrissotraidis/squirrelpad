@@ -54,10 +54,11 @@ jobs:
         run: |
           brew install cmake ninja pkgconf sdl2 freetype ripgrep
           xcrun --sdk macosx metal --version || xcodebuild -downloadComponent MetalToolchain
-      - name: Check packaging and ROM import
+      - name: Check packaging, ROM import, and save transfer
         run: |
           /usr/bin/python3 -m unittest discover -s tests -p test_shell_package.py
           /usr/bin/python3 -m unittest discover -s tests -p test_rom_import.py
+          /usr/bin/python3 -m unittest discover -s tests -p test_save_transfer.py
       - name: Build and audit the game-free shell
         run: |
           /usr/bin/python3 scripts/build-module-shell.py --jobs 4 --output "$RUNNER_TEMP/out/SquirrelPad-shell.ipa"

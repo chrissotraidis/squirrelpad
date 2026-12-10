@@ -170,12 +170,19 @@ Apple's [display setup guide](https://support.apple.com/guide/ipad/ipadf1276cde/
 </details>
 
 <details>
-<summary><strong>How do I update without losing progress?</strong></summary>
+<summary><strong>How do I update without losing progress or move saves between devices?</strong></summary>
 
 Rebuild and install over the existing app using the same bundle ID and signing
-account. Back up the app container first. Do not delete the app to update it.
-EEPROM files live in `Library/Application Support/Conker/saves/` inside the app
-container.
+account. Back up your save first via **Settings → General → Your progress →
+Export Save** (or back up the app container). Do not delete the app to update
+it.
+
+To move progress between an iPhone and an iPad, export your 2 KB EEPROM save
+from **Settings → General → Export Save**, copy it via iCloud Drive or AirDrop,
+then open **Settings → General → Import Save** from the launcher on the other
+device before tapping **Play Conker**. EEPROM files live in
+`Library/Application Support/Conker/saves/` inside the app container. See
+[save export and import](docs/SAVE_TRANSFER.md).
 
 </details>
 
