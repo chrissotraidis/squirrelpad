@@ -88,11 +88,10 @@ your game file. See the [Windows module](docs/WINDOWS_MODULE.md).
 
 ## Current status
 
-SquirrelPad 0.2.2 is the current release. It makes the game come up the right
-way up and fill the screen when an iPad shows SquirrelPad on a TV or monitor. In
-November 2026 a build from that commit was installed over the previous build on
-an iPad Pro connected to a 1280×720 TV, with saves kept, and played with a
-controller.
+SquirrelPad 0.2.3 is the current release. It adds Files-based EEPROM save export
+and import in Settings -> General -> Your progress and experimental Linux
+iPhone/iPad module build support in the PadMint recipe, keeping the 0.2.2 TV and
+external display fixes.
 
 Both iPhone and iPad Simulators reach the first playable area, and a signed
 build runs on an M2 iPad Pro. Still open: sustained hardware play, full-story
